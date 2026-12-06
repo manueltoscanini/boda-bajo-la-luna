@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Valentina &amp; Mateo | Nuestra Boda Bajo la Luna</title>
+  <meta name="description" content="Acompañanos a celebrar nuestra boda bajo la luz de la luna. Sábado 14 de febrero de 2027.">
+  <meta property="og:title" content="Valentina &amp; Mateo | Nos casamos">
+  <meta property="og:description" content="Deslizá nuestra invitación y confirmá tu asistencia para celebrar juntos bajo la luna.">
+  <meta property="og:image" content="assets/og-preview.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070B19">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --noche-profunda: #070B19;
+      --azul-cielo: #0E162E;
+      --azul-velado: rgba(14, 22, 46, 0.72);
+      --borde-lunar: rgba(196, 215, 245, 0.18);
+      --luna-plata: #C4D7F5;
+      --estrella-marfil: #EEF2FA;
+      --bruma-suave: #A3B2CE;
+      --champagne-luna: #DEC89E;
+      --tshadow: 0 1px 2px rgba(5, 7, 18, 0.96), 0 4px 16px rgba(5, 7, 18, 0.84), 0 12px 42px rgba(5, 7, 18, 0.82);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--noche-profunda);
+      color: var(--estrella-marfil);
+      font-family: var(--sans);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--noche-profunda);
+      color: var(--estrella-marfil);
+      line-height: 1.6;
+      overflow-x: hidden;
+      opacity: 0;
+      animation: pageReveal 0.9s var(--ease-out) forwards;
+    }
+
+    @keyframes pageReveal {
+      to { opacity: 1; }
+    }
+
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    /* Ambient fixed starry night layer */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 12%, rgba(44, 72, 138, 0.22), transparent 70%),
+        radial-gradient(circle at 80% 78%, rgba(196, 215, 245, 0.08), transparent 45%),
+        linear-gradient(180deg, #050814 0%, #091024 55%, #070B19 100%);
+    }
+
+    /* Top floating bar (safe-area friendly on iPhone/Android) */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 12px;
+      background: linear-gradient(180deg, rgba(5, 8, 20, 0.78) 0%, rgba(5, 8, 20, 0) 100%);
+      pointer-events: none;
+    }
+
+    .topbar-monogram {
+      pointer-events: auto;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--estrella-marfil);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 10px rgba(5, 8, 20, 0.9);
+    }
+
+    .audio-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--borde-lunar);
+      background: rgba(8, 13, 28, 0.66);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--estrella-marfil);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft), transform 0.25s var(--ease-out);
+    }
+
+    .audio-pill:hover, .audio-pill:focus-visible {
+      background: rgba(20, 32, 64, 0.82);
+      border-color: rgba(196, 215, 245, 0.42);
+      outline: none;
+    }
+
+    .audio-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .audio-bars i {
+      display: block;
+      width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--luna-plata);
+      transition: height 0.25s var(--ease-soft);
+    }
+
+    .audio-pill.playing .audio-bars i:nth-child(1) { animation: barPulse 1.1s ease-in-out -0.2s infinite; }
+    .audio-pill.playing .audio-bars i:nth-child(2) { animation: barPulse 0.9s ease-in-out -0.5s infinite; }
+    .audio-pill.playing .audio-bars i:nth-child(3) { animation: barPulse 1.25s ease-in-out -0.1s infinite; }
+
+    @keyframes barPulse {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    /* =====================================================
+       SCROLL-SCRUB MOBILE HERO (9:16 NATIVE + DESKTOP FRAME)
+       ===================================================== */
+    .hero-track {
+      position: relative;
+      height: 430svh;
+      width: 100%;
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050814;
+    }
+
+    /* Ambient soft backdrop for wide desktop screens so 9:16 portrait never crops heads */
+    .hero-ambient-blur {
+      position: absolute;
+      inset: -6%;
+      background-image: url('assets/hero-ending.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) brightness(0.38);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hero-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .hero-ambient-blur {
+        opacity: 1;
+      }
+      .hero-viewport {
+        max-width: min(100%, calc(100svh * 9 / 16 + 90px));
+        box-shadow: 0 0 90px rgba(3, 6, 16, 0.92);
+        border-left: 1px solid rgba(196, 215, 245, 0.12);
+        border-right: 1px solid rgba(196, 215, 245, 0.12);
+      }
+    }
+
+    .hero-poster {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-poster.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      transition: opacity 0.55s var(--ease-soft);
+    }
+
+    .hero-stage.video-failed .hero-poster {
+      background-image: url('assets/hero-ending.jpg');
+    }
+
+    #heroVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-soft);
+      pointer-events: none;
+    }
+
+    .hero-stage.video-ready #heroVideo {
+      opacity: 1;
+    }
+
+    .hero-stage.video-failed #heroVideo {
+      display: none;
+    }
+
+    /* Top & bottom protective gradient scrims */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(5, 8, 20, 0.18) 28%, rgba(5, 8, 20, 0.08) 62%, rgba(7, 11, 25, 0.88) 100%);
+    }
+
+    /* Loading progress ring + scroll hint */
+    .hero-cue {
+      position: absolute;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--luna-plata);
+      font-size: 0.78rem;
+      opacity: 0.9;
+      transition: opacity 0.4s var(--ease-soft);
+      pointer-events: none;
+      text-shadow: var(--tshadow);
+    }
+
+    .hero-cue.hidden {
+      opacity: 0;
+    }
+
+    .ring {
+      width: 34px;
+      height: 34px;
+      color: var(--luna-plata);
+      animation: gentleFloat 2.8s ease-in-out -0.8s infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Caption bands over the scroll journey */
+    .band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      padding: 0 24px;
+      z-index: 10;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      text-shadow: var(--tshadow);
+      will-change: opacity, transform;
+    }
+
+    .band.active {
+      pointer-events: auto;
+    }
+
+    /* Local soft radial scrim behind each caption band for guaranteed >= 4.5:1 contrast */
+    .band::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(94vw, 460px);
+      height: 150%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(5, 8, 20, 0.64) 0%, rgba(5, 8, 20, 0.32) 52%, transparent 76%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .band-open {
+      top: 22%;
+    }
+
+    .band-story-1 {
+      top: 20%;
+    }
+
+    .band-story-2 {
+      top: 18%;
+    }
+
+    .band-settle {
+      top: 12%;
+    }
+
+    .band-subtitle {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.08rem, 4.2vw, 1.32rem);
+      color: var(--luna-plata);
+      margin-bottom: 8px;
+    }
+
+    .hero-names {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.85rem, 12vw, 4.3rem);
+      line-height: 1.03;
+      letter-spacing: -0.01em;
+      color: var(--estrella-marfil);
+      margin-bottom: 12px;
+    }
+
+    .hero-amp {
+      display: inline-block;
+      font-style: italic;
+      color: var(--champagne-luna);
+      padding: 0 4px;
+    }
+
+    .hero-meta {
+      font-size: 0.94rem;
+      color: var(--bruma-suave);
+    }
+
+    .beat-quote {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 7vw, 2.35rem);
+      line-height: 1.22;
+      max-width: 19ch;
+      margin: 0 auto;
+      color: var(--estrella-marfil);
+    }
+
+    .settle-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.25rem, 9.4vw, 3.2rem);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .settle-date {
+      font-size: 0.96rem;
+      color: var(--luna-plata);
+      margin-bottom: 18px;
+    }
+
+    /* Word choreography tokens driven by --k */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .w {
+      display: inline-block;
+      margin-right: 0.24em;
+      --kc: clamp(0, (var(--k, 1) - var(--th, 0)) * 2.8, 1);
+      opacity: var(--kc);
+      transform: translateY(calc((1 - var(--kc)) * -18px));
+    }
+
+    .band-settle .w {
+      transform: translateY(calc((1 - var(--kc)) * 16px));
+    }
+
+    .settle-cta-wrap {
+      opacity: clamp(0, (var(--k, 1) - 0.55) * 2.5, 1);
+      transform: translateY(calc((1 - clamp(0, (var(--k, 1) - 0.55) * 2.5, 1)) * 12px));
+    }
+
+    /* Buttons (thumb-friendly >= 48px, no text-shadow grime) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-shadow: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-out), background-color 0.28s var(--ease-soft), border-color 0.28s var(--ease-soft), box-shadow 0.28s var(--ease-soft);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--champagne-luna);
+      color: #0A0F20;
+      box-shadow: 0 8px 28px rgba(222, 200, 158, 0.24);
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background: #E8D5B0;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn-ghost {
+      background: rgba(14, 22, 46, 0.65);
+      color: var(--estrella-marfil);
+      border-color: rgba(196, 215, 245, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover, .btn-ghost:focus-visible {
+      background: rgba(24, 38, 76, 0.85);
+      border-color: var(--luna-plata);
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-track {
+        height: 100svh;
+      }
+      .hero-poster {
+        background-image: url('assets/hero-ending.jpg');
+      }
+      #heroVideo, .band-open, .band-story-1, .band-story-2, .hero-cue {
+        display: none !important;
+      }
+      .band-settle {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        top: 14%;
+      }
+      .w, .settle-cta-wrap {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* =====================================================
+       MAIN MOBILE CONTENT CONTAINER
+       ===================================================== */
+    .page-shell {
+      position: relative;
+      z-index: 5;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px 96px;
+    }
+
+    .lunar-section {
+      padding: 68px 0 12px;
+      position: relative;
+    }
+
+    /* Scroll reveal choreography (with retired stagger after entrance) */
+    .reveal .part {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+
+    .reveal .part:nth-child(2) { transition-delay: 90ms; }
+    .reveal .part:nth-child(3) { transition-delay: 180ms; }
+    .reveal .part:nth-child(4) { transition-delay: 270ms; }
+
+    .reveal.in .part {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.done .part:nth-child(n) {
+      transition-delay: 0ms;
+    }
+
+    .section-script {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--champagne-luna);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.05rem, 8vw, 2.65rem);
+      line-height: 1.12;
+      text-align: center;
+      color: var(--estrella-marfil);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      text-align: center;
+      color: var(--bruma-suave);
+      font-size: 0.96rem;
+      max-width: 42ch;
+      margin: 0 auto 28px;
+    }
+
+    /* Drawn SVG Lunar Divider */
+    .constellation-divider {
+      display: flex;
+      justify-content: center;
+      margin: 36px 0 4px;
+    }
+
+    .constellation-divider svg {
+      width: 140px;
+      height: 36px;
+      overflow: visible;
+    }
+
+    .constellation-line {
+      stroke: rgba(196, 215, 245, 0.34);
+      stroke-width: 1;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      transition: stroke-dashoffset 1.3s var(--ease-out);
+    }
+
+    .in-view .constellation-line {
+      stroke-dashoffset: 0;
+    }
+
+    .moon-pulse {
+      transform-origin: center;
+    }
+
+    .in-view .moon-pulse {
+      animation: starBreath 4.6s ease-in-out -1.4s infinite;
+    }
+
+    @keyframes starBreath {
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* =====================================================
+       1. LIVE COUNTDOWN + ADD TO CALENDAR
+       ===================================================== */
+    .countdown-panel {
+      background: linear-gradient(180deg, rgba(16, 26, 56, 0.72), rgba(10, 16, 36, 0.85));
+      border: 1px solid var(--borde-lunar);
+      border-radius: 24px;
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0 24px;
+    }
+
+    .cd-cell {
+      padding: 14px 6px;
+      border-radius: 16px;
+      background: rgba(7, 11, 25, 0.65);
+      border: 1px solid rgba(196, 215, 245, 0.12);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 7.5vw, 2.45rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--estrella-marfil);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .cd-unit {
+      font-size: 0.78rem;
+      color: var(--bruma-suave);
+    }
+
+    /* =====================================================
+       2. NUESTRA HISTORIA (EDITORIAL PHOTO MOMENTS)
+       ===================================================== */
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .story-moment {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--azul-cielo);
+      border: 1px solid var(--borde-lunar);
+    }
+
+    .story-photo-frame {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+    }
+
+    .story-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.03) saturate(0.95);
+      transition: transform 0.9s var(--ease-out);
+    }
+
+    .story-moment:hover .story-photo-frame img {
+      transform: scale(1.03);
+    }
+
+    .story-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 25, 0.06) 55%, rgba(14, 22, 46, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .story-caption {
+      padding: 18px 22px 24px;
+    }
+
+    .story-caption h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.55rem;
+      color: var(--estrella-marfil);
+      margin-bottom: 6px;
+    }
+
+    .story-caption p {
+      font-size: 0.94rem;
+      color: var(--bruma-suave);
+    }
+
+    /* =====================================================
+       3. CUANDO Y DONDE (MOON-PHASE TIMELINE + MAPS)
+       ===================================================== */
+    .venue-card {
+      background: var(--azul-velado);
+      border: 1px solid var(--borde-lunar);
+      border-radius: 22px;
+      padding: 26px 22px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .venue-name {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .venue-address {
+      font-size: 0.93rem;
+      color: var(--bruma-suave);
+      margin-bottom: 18px;
+    }
+
+    .venue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+      margin-top: 26px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(196, 215, 245, 0.45), rgba(222, 200, 158, 0.35));
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 24px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-moon {
+      position: absolute;
+      left: -36px;
+      top: 3px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: var(--noche-profunda);
+      border: 1px solid rgba(196, 215, 245, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tl-time {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--champagne-luna);
+    }
+
+    .tl-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--estrella-marfil);
+      line-height: 1.2;
+      margin: 2px 0 4px;
+    }
+
+    .tl-desc {
+      font-size: 0.9rem;
+      color: var(--bruma-suave);
+    }
+
+    /* =====================================================
+       4. DRESS CODE & GIFT / ALIAS CARD
+       ===================================================== */
+    .info-card {
+      background: var(--azul-velado);
+      border: 1px solid var(--borde-lunar);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .swatch-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+
+    .swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(238, 242, 250, 0.28);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .swatch:hover, .swatch:focus-visible {
+      transform: scale(1.14);
+      outline: none;
+    }
+
+    .swatch-note {
+      font-size: 0.86rem;
+      color: var(--luna-plata);
+      min-height: 1.4em;
+    }
+
+    .bank-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(7, 11, 25, 0.72);
+      border: 1px solid rgba(196, 215, 245, 0.16);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(196, 215, 245, 0.08);
+    }
+
+    .bank-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .bank-label {
+      color: var(--bruma-suave);
+    }
+
+    .bank-val {
+      font-weight: 600;
+      color: var(--estrella-marfil);
+      word-break: break-all;
+      text-align: right;
+    }
+
+    .copy-feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--champagne-luna);
+      min-height: 1.3em;
+      text-align: center;
+    }
+
+    /* =====================================================
+       5. RSVP FORM (DIRECT TO WHATSAPP)
+       ===================================================== */
+    .rsvp-card {
+      background: linear-gradient(180deg, rgba(16, 26, 56, 0.82), rgba(9, 14, 32, 0.94));
+      border: 1px solid rgba(222, 200, 158, 0.28);
+      border-radius: 24px;
+      padding: 28px 22px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--luna-plata);
+      margin-bottom: 7px;
+    }
+
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(196, 215, 245, 0.22);
+      background: rgba(6, 10, 22, 0.82);
+      color: var(--estrella-marfil);
+      font-family: var(--sans);
+      font-size: 16px; /* Prevents automatic zoom on iOS Safari */
+      transition: border-color 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus {
+      outline: none;
+      border-color: var(--champagne-luna);
+      box-shadow: 0 0 0 3px rgba(222, 200, 158, 0.16);
+    }
+
+    .choice-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-pill {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(196, 215, 245, 0.22);
+      background: rgba(6, 10, 22, 0.65);
+      color: var(--bruma-suave);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
+    }
+
+    .choice-pill[aria-pressed="true"] {
+      background: rgba(222, 200, 158, 0.16);
+      border-color: var(--champagne-luna);
+      color: var(--estrella-marfil);
+    }
+
+    .btn-block {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .form-error {
+      color: #F4A6A6;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .rsvp-success {
+      display: none;
+      text-align: center;
+      padding: 18px 8px 6px;
+    }
+
+    .rsvp-success.visible {
+      display: block;
+    }
+
+    .rsvp-success h3 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--champagne-luna);
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding-top: 56px;
+      color: var(--bruma-suave);
+      font-size: 0.84rem;
+    }
+
+    .footer-names {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--estrella-marfil);
+      margin-bottom: 6px;
+    }
+
+    .demo-disclosure {
+      margin-top: 16px;
+      font-size: 0.76rem;
+      opacity: 0.68;
+    }
+
+    @media (max-height: 560px) {
+      .hero-cue { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <!-- Top floating bar -->
+  <header class="topbar">
+    <a href="#inicio" class="topbar-monogram" id="navMonogram">V &amp; M</a>
+    <button type="button" class="audio-pill" id="audioBtn" aria-pressed="false">
+      <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="audioLabel">Escuchar melodía</span>
+    </button>
+  </header>
+
+  <!-- =====================================================
+       HERO SCROLL-SCRUB (9:16 VERTICAL PARA CELULAR)
+       ===================================================== -->
+  <section class="hero-track" id="inicio" aria-label="Invitación de boda de Valentina y Mateo">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-ambient-blur" aria-hidden="true"></div>
+
+      <div class="hero-viewport">
+        <div class="hero-poster" id="heroPoster" aria-hidden="true"></div>
+        <video id="heroVideo" preload="none" muted playsinline webkit-playsinline aria-hidden="true" tabindex="-1"></video>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <!-- Beat 1: Opening in starry sky -->
+        <div class="band band-open" data-start="0.00" data-end="0.25" data-load="1">
+          <p class="band-subtitle" id="heroTopNote">Nuestra boda bajo las estrellas</p>
+          <h1 class="hero-names" data-split="words">
+            <span id="brideNameHero">Valentina</span>
+            <span class="hero-amp">&amp;</span>
+            <span id="groomNameHero">Mateo</span>
+          </h1>
+          <p class="hero-meta" id="heroDateLine">Sábado 14 de febrero de 2027, Buenos Aires</p>
+        </div>
+
+        <!-- Beat 2: Descent through starlight -->
+        <div class="band band-story-1" data-start="0.27" data-end="0.51">
+          <p class="beat-quote" data-split="words">Entre millones de noches posibles, elegimos encontrarnos en esta.</p>
+        </div>
+
+        <!-- Beat 3: Moon rising into view -->
+        <div class="band band-story-2" data-start="0.53" data-end="0.76">
+          <p class="beat-quote" data-split="words">Queremos celebrar nuestro sí bajo la luz de la luna, junto a quienes más queremos.</p>
+        </div>
+
+        <!-- Beat 4: Settle on moon + couple silhouette -->
+        <div class="band band-settle" data-start="0.78" data-end="1.00">
+          <p class="band-subtitle">Estás invitado</p>
+          <h2 class="settle-title" data-split="words">Celebrá con nosotros</h2>
+          <p class="settle-date" id="settleDateLine">14 de febrero de 2027 a las 20:30 hs</p>
+          <div class="settle-cta-wrap">
+            <a href="#confirmar" class="btn btn-primary">Confirmar asistencia</a>
+          </div>
+        </div>
+
+        <!-- Streamed loading ring / scroll cue -->
+        <div class="hero-cue" id="heroCue" aria-hidden="true">
+          <svg class="ring" id="loadRing" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(196,215,245,0.2)" stroke-width="2.5"></circle>
+            <circle id="ringArc" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126);transform:rotate(-90deg);transform-origin:center"></circle>
+            <path d="M19 22l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span id="cueText">Deslizá hacia abajo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       BELOW HERO: MOBILE WEDDING SECTIONS
+       ===================================================== -->
+  <main class="page-shell">
+
+    <!-- 1. Cuenta regresiva -->
+    <section class="lunar-section reveal" id="cuenta-regresiva">
+      <div class="countdown-panel part">
+        <p class="section-script">Cada vez falta menos</p>
+        <h2 class="section-heading">La cuenta regresiva</h2>
+        <div class="countdown-grid" role="timer" aria-live="off">
+          <div class="cd-cell">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-unit">Días</span>
+          </div>
+          <div class="cd-cell">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-unit">Horas</span>
+          </div>
+          <div class="cd-cell">
+            <span class="cd-num" id="cdMins">00</span>
+            <span class="cd-unit">Minutos</span>
+          </div>
+          <div class="cd-cell">
+            <span class="cd-num" id="cdSecs">00</span>
+            <span class="cd-unit">Segundos</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="icsBtn">Guardar fecha en mi calendario</button>
+      </div>
+    </section>
+
+    <div class="constellation-divider" aria-hidden="true">
+      <svg viewBox="0 0 140 36">
+        <line x1="8" y1="18" x2="56" y2="18" class="constellation-line"></line>
+        <line x1="84" y1="18" x2="132" y2="18" class="constellation-line"></line>
+        <g class="moon-pulse">
+          <path d="M73 10a8 8 0 1 0 0 16 6.5 6.5 0 0 1 0-16z" fill="#DEC89E"></path>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 2. Nuestra Historia (con las 3 fotos candidatas aprobadas) -->
+    <section class="lunar-section reveal" id="historia">
+      <p class="section-script part">De dónde venimos</p>
+      <h2 class="section-heading part">Nuestra historia</h2>
+      <p class="section-lead part">Tres momentos que nos trajeron hasta esta noche bajo la luna.</p>
+
+      <div class="story-stack part">
+        <article class="story-moment">
+          <div class="story-photo-frame">
+            <img src="assets/foto-sendero.jpg" alt="Valentina y Mateo abrazados en un sendero rodeado de árboles" loading="lazy" width="1280" height="853">
+          </div>
+          <div class="story-caption">
+            <h3>El primer camino juntos</h3>
+            <p>Lo que empezó como una charla sin prisa se transformó en nuestra aventura favorita todos los días.</p>
+          </div>
+        </article>
+
+        <article class="story-moment">
+          <div class="story-photo-frame">
+            <img src="assets/foto-beso.jpg" alt="Mateo besando la frente de Valentina" loading="lazy" width="1280" height="853">
+          </div>
+          <div class="story-caption">
+            <h3>La certeza de elegirnos</h3>
+            <p>Aprendimos que hogar no es un lugar en el mapa, sino la calma de abrazarnos al final de cada día.</p>
+          </div>
+        </article>
+
+        <article class="story-moment">
+          <div class="story-photo-frame">
+            <img src="assets/foto-corazon.jpg" alt="Manos de los novios formando un corazón sobre el vestido blanco" loading="lazy" width="1280" height="852">
+          </div>
+          <div class="story-caption">
+            <h3>Nuestro próximo capítulo</h3>
+            <p>Hoy queremos sellar esa promesa mirándonos a los ojos y festejando con vos hasta ver salir el sol.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="constellation-divider" aria-hidden="true">
+      <svg viewBox="0 0 140 36">
+        <line x1="8" y1="18" x2="56" y2="18" class="constellation-line"></line>
+        <line x1="84" y1="18" x2="132" y2="18" class="constellation-line"></line>
+        <circle cx="70" cy="18" r="4" fill="#C4D7F5" class="moon-pulse"></circle>
+      </svg>
+    </div>
+
+    <!-- 3. Cuándo y Dónde + Itinerario -->
+    <section class="lunar-section reveal" id="lugar">
+      <p class="section-script part">Dónde nos vemos</p>
+      <h2 class="section-heading part">La noche paso a paso</h2>
+
+      <div class="venue-card part">
+        <h3 class="venue-name" id="venueName">Estancia Jardín del Lago</h3>
+        <p class="venue-address" id="venueAddress">Camino de los Olivos 1420, Pilar, Provincia de Buenos Aires</p>
+        <div class="venue-actions">
+          <a href="https://maps.google.com/?q=Pilar+Buenos+Aires" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="mapsLink">Abrir en Google Maps</a>
+        </div>
+      </div>
+
+      <div class="timeline part">
+        <div class="tl-item">
+          <span class="tl-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#C4D7F5"><path d="M15 3a9 9 0 1 0 0 18 7 7 0 0 1 0-18z"/></svg>
+          </span>
+          <span class="tl-time">20:30 hs</span>
+          <h3 class="tl-title">Ceremonia al anochecer</h3>
+          <p class="tl-desc">Nos damos el sí frente al lago mientras caen las primeras estrellas.</p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#C4D7F5"><circle cx="12" cy="12" r="6"/></svg>
+          </span>
+          <span class="tl-time">21:30 hs</span>
+          <h3 class="tl-title">Recepción en los jardines</h3>
+          <p class="tl-desc">Cóctel de bienvenida, música acústica en vivo y brindis bajo los árboles.</p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#DEC89E"><circle cx="12" cy="12" r="8"/></svg>
+          </span>
+          <span class="tl-time">22:45 hs</span>
+          <h3 class="tl-title">Cena a la luz de la luna</h3>
+          <p class="tl-desc">Mesa compartida, charlas largas y nuestros platos preferidos.</p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#EEF2FA"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.6h7.6z"/></svg>
+          </span>
+          <span class="tl-time">00:00 hs</span>
+          <h3 class="tl-title">Fiesta hasta el amanecer</h3>
+          <p class="tl-desc">Zapatos cómodos listos para bailar toda la madrugada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Código de vestimenta interactivo -->
+    <section class="lunar-section reveal" id="vestimenta">
+      <div class="info-card part">
+        <p class="section-script">Para lucir esa noche</p>
+        <h2 class="section-heading">Código de vestimenta</h2>
+        <p class="section-lead" style="margin-bottom:10px;">Elegante de noche. Tocá cada tono para ver nuestras sugerencias para el jardín nocturno.</p>
+
+        <div class="swatch-row" role="group" aria-label="Paleta sugerida de vestimenta">
+          <button type="button" class="swatch" style="background:#101B3B;" data-tip="Azul medianoche: ideal en trajes y vestidos largos" aria-label="Azul medianoche"></button>
+          <button type="button" class="swatch" style="background:#1F3A33;" data-tip="Verde bosque oscuro: sienta increíble con accesorios plateados" aria-label="Verde bosque"></button>
+          <button type="button" class="swatch" style="background:#4A2538;" data-tip="Borgoña nocturno: cálido y distinguido para la velada" aria-label="Borgoña"></button>
+          <button type="button" class="swatch" style="background:#2A2D34;" data-tip="Negro o gris grafito clásico: siempre impecable" aria-label="Negro clásico"></button>
+          <button type="button" class="swatch" style="background:#8C9BB8;" data-tip="Azul acero o plata suave: en armonía con la noche" aria-label="Plata suave"></button>
+        </div>
+        <p class="swatch-note" id="swatchNote">Reservamos el blanco, marfil y champagne claro para la novia.</p>
+      </div>
+    </section>
+
+    <!-- 5. Mesa de regalos / Luna de miel -->
+    <section class="lunar-section reveal" id="regalos">
+      <div class="info-card part">
+        <p class="section-script">Un gesto de cariño</p>
+        <h2 class="section-heading">Nuestra luna de miel</h2>
+        <p class="section-lead" style="margin-bottom:16px;">Tu presencia es nuestro mejor regalo. Si además deseás ayudarnos a cumplir nuestro viaje soñado, podés hacerlo aquí.</p>
+
+        <button type="button" class="btn btn-ghost" id="toggleBankBtn" aria-expanded="false">Ver datos para regalo</button>
+
+        <div class="bank-box" id="bankBox" hidden>
+          <div class="bank-row">
+            <span class="bank-label">Alias</span>
+            <span class="bank-val" id="bankAlias">valentina.mateo.boda</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-label">CBU</span>
+            <span class="bank-val" id="bankCbu">0000003100049281746291</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-label">Titular</span>
+            <span class="bank-val" id="bankHolder">Valentina Rojas / Mateo Gómez</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="copyAliasBtn" style="margin-top:14px;">Copiar alias</button>
+          <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="constellation-divider" aria-hidden="true">
+      <svg viewBox="0 0 140 36">
+        <line x1="8" y1="18" x2="56" y2="18" class="constellation-line"></line>
+        <line x1="84" y1="18" x2="132" y2="18" class="constellation-line"></line>
+        <path d="M73 10a8 8 0 1 0 0 16 6.5 6.5 0 0 1 0-16z" fill="#DEC89E" class="moon-pulse"></path>
+      </svg>
+    </div>
+
+    <!-- 6. Confirmación de asistencia (RSVP a WhatsApp) -->
+    <section class="lunar-section reveal" id="confirmar">
+      <div class="rsvp-card part">
+        <p class="section-script">Te esperamos</p>
+        <h2 class="section-heading">Confirmá tu asistencia</h2>
+        <p class="section-lead">Por favor confirmanos antes del 25 de enero para organizar tu lugar en nuestra mesa.</p>
+
+        <form id="rsvpForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="guestName">Nombre y apellido</label>
+            <input class="input-ctrl" type="text" id="guestName" name="guestName" placeholder="Ej. Sofía Martínez" autocomplete="name" required>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">¿Nos acompañás esa noche?</span>
+            <div class="choice-pills" role="group" aria-label="Asistencia">
+              <button type="button" class="choice-pill" data-attend="si" aria-pressed="true">Sí, ahí estaré</button>
+              <button type="button" class="choice-pill" data-attend="no" aria-pressed="false">No podré asistir</button>
+            </div>
+          </div>
+
+          <div id="attendingFields">
+            <div class="field-group">
+              <label class="field-label" for="guestCount">Lugares a confirmar</label>
+              <select class="select-ctrl" id="guestCount" name="guestCount">
+                <option value="1 persona">1 persona</option>
+                <option value="2 personas" selected>2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="guestDiet">Alimentación especial</label>
+              <select class="select-ctrl" id="guestDiet" name="guestDiet">
+                <option value="Sin restricción">Ninguna en especial</option>
+                <option value="Menú vegetariano">Menú vegetariano</option>
+                <option value="Menú vegano">Menú vegano</option>
+                <option value="Sin TACC (celíaco)">Sin TACC (celíaco)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="guestSong">¿Qué canción no puede faltar en la fiesta?</label>
+              <input class="input-ctrl" type="text" id="guestSong" name="guestSong" placeholder="Nombre del tema o artista (opcional)">
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert">Escribí tu nombre y apellido para preparar la confirmación.</p>
+
+          <button type="submit" class="btn btn-primary btn-block">Enviar confirmación por WhatsApp</button>
+        </form>
+
+        <div class="rsvp-success" id="rsvpSuccess" aria-live="polite">
+          <h3>Mensaje listo en tu WhatsApp</h3>
+          <p class="section-lead" style="margin-bottom:14px;">Se abrió WhatsApp con tu confirmación armada para enviarnos en un toque. Si querés corregir algún dato, podés volver a editarlo abajo.</p>
+          <button type="button" class="btn btn-ghost" id="resetRsvpBtn">Editar respuesta</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-names" id="footerNames">Valentina &amp; Mateo</p>
+      <p>14 de febrero de 2027</p>
+      <p class="demo-disclosure">Sitio modelo demostrativo con nombres y datos ficticios para muestra comercial.</p>
+    </footer>
+  </main>
+
+  <script>
+    /* =====================================================================
+       PANEL RAPIDO PARA PERSONALIZAR CADA BODA VENDIDA (2 MINUTOS)
+       ===================================================================== */
+    const BODA_CONFIG = {
+      novia: 'Valentina',
+      novio: 'Mateo',
+      monograma: 'V & M',
+      fechaISO: '2027-02-14T20:30:00-03:00',
+      fechaFinISO: '2027-02-15T05:00:00-03:00',
+      fechaTextoHero: 'Sábado 14 de febrero de 2027, Buenos Aires',
+      fechaTextoSettle: '14 de febrero de 2027 a las 20:30 hs',
+      salonNombre: 'Estancia Jardín del Lago',
+      salonDireccion: 'Camino de los Olivos 1420, Pilar, Provincia de Buenos Aires',
+      googleMapsUrl: 'https://maps.google.com/?q=Pilar+Buenos+Aires',
+      whatsappNovios: '5491122334455', // Cambiar por el WhatsApp real sin + ni espacios
+      aliasRegalo: 'valentina.mateo.boda',
+      cbuRegalo: '0000003100049281746291',
+      titularRegalo: 'Valentina Rojas / Mateo Gómez',
+      videoUrl: 'assets/hero-scrub.mp4',
+      videoBytes: 7542997
+    };
+
+    // Apply config values cleanly to DOM
+    document.getElementById('navMonogram').textContent = BODA_CONFIG.monograma;
+    document.getElementById('brideNameHero').textContent = BODA_CONFIG.novia;
+    document.getElementById('groomNameHero').textContent = BODA_CONFIG.novio;
+    document.getElementById('heroDateLine').textContent = BODA_CONFIG.fechaTextoHero;
+    document.getElementById('settleDateLine').textContent = BODA_CONFIG.fechaTextoSettle;
+    document.getElementById('venueName').textContent = BODA_CONFIG.salonNombre;
+    document.getElementById('venueAddress').textContent = BODA_CONFIG.salonDireccion;
+    document.getElementById('mapsLink').href = BODA_CONFIG.googleMapsUrl;
+    document.getElementById('bankAlias').textContent = BODA_CONFIG.aliasRegalo;
+    document.getElementById('bankCbu').textContent = BODA_CONFIG.cbuRegalo;
+    document.getElementById('bankHolder').textContent = BODA_CONFIG.titularRegalo;
+    document.getElementById('footerNames').textContent = BODA_CONFIG.novia + ' & ' + BODA_CONFIG.novio;
+
+    /* =====================================================================
+       1. WORD SPLITTING FOR SCROLL CHOREOGRAPHY
+       ===================================================================== */
+    document.querySelectorAll('[data-split="words"]').forEach((el) => {
+      const plainText = el.textContent.replace(/\s+/g, ' ').trim();
+      const children = Array.from(el.childNodes);
+      // Preserve structured spans in hero-names while animating words in quotes/titles
+      if (el.classList.contains('hero-names')) {
+        Array.from(el.children).forEach((span, idx, arr) => {
+          span.classList.add('w');
+          span.style.setProperty('--th', (idx / Math.max(1, arr.length) * 0.42).toFixed(3));
+        });
+        return;
+      }
+      const words = plainText.split(' ');
+      el.innerHTML = '';
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = plainText;
+      el.appendChild(sr);
+
+      const visual = document.createElement('span');
+      visual.setAttribute('aria-hidden', 'true');
+      words.forEach((word, i) => {
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.style.setProperty('--th', (i / Math.max(1, words.length) * 0.48).toFixed(3));
+        w.textContent = word;
+        visual.appendChild(w);
+      });
+      el.appendChild(visual);
+    });
+
+    /* =====================================================================
+       2. MOBILE-FIRST SCROLL-SCRUB ENGINE (BLOB + RING + SEEK GATE + LERP)
+       ===================================================================== */
+    const track = document.getElementById('inicio');
+    const stage = document.getElementById('heroStage');
+    const video = document.getElementById('heroVideo');
+    const ringArc = document.getElementById('ringArc');
+    const heroCue = document.getElementById('heroCue');
+    const cueText = document.getElementById('cueText');
+    const reducedMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const bands = Array.from(document.querySelectorAll('.band')).map((el) => ({
+      el,
+      start: parseFloat(el.dataset.start || '0'),
+      end: parseFloat(el.dataset.end || '1'),
+      isLoadBand: el.dataset.load === '1',
+      op: -1,
+      k: -1
+    }));
+
+    let loadK = 0;
+    let target = 0;
+    let shown = 0;
+    let rafId = null;
+    let lastTick = 0;
+    let heroOnScreen = true;
+    let seekBusy = false;
+    let pendingTime = null;
+    let blobStarted = false;
+
+    function heroProgress() {
+      const total = track.offsetHeight - window.innerHeight;
+      if (total <= 0) return 0;
+      const y = -track.getBoundingClientRect().top;
+      return Math.max(0, Math.min(1, y / total));
+    }
+
+    function requestSeek(t) {
+      if (!video.duration || Number.isNaN(t)) return;
+      if (seekBusy) {
+        pendingTime = t;
+        return;
+      }
+      seekBusy = true;
+      try {
+        video.currentTime = Math.max(0, Math.min(video.duration - 0.02, t));
+      } catch (_) {
+        seekBusy = false;
+      }
+    }
+
+    video.addEventListener('seeked', () => {
+      seekBusy = false;
+      if (pendingTime !== null) {
+        const nextT = pendingTime;
+        pendingTime = null;
+        requestSeek(nextT);
+      }
+    });
+
+    video.addEventListener('error', () => {
+      seekBusy = false;
+      pendingTime = null;
+      failVideo();
+    });
+
+    function updateCaptions(p) {
+      if (p > 0.07) heroCue.classList.add('hidden');
+      else heroCue.classList.remove('hidden');
+
+      for (let i = 0; i < bands.length; i++) {
+        const b = bands[i];
+        const len = b.end - b.start;
+        const ramp = Math.min(0.055, len * 0.28);
+        let op = 0;
+        let k = 0;
+
+        if (p >= b.start && p <= b.end) {
+          if (b.isLoadBand && p < b.start + ramp) {
+            op = 1;
+          } else if (p < b.start + ramp) {
+            op = (p - b.start) / ramp;
+          } else if (i === bands.length - 1 && p > b.end - ramp) {
+            op = 1; // Final settle band stays visible at bottom of hero
+          } else if (p > b.end - ramp) {
+            op = (b.end - p) / ramp;
+          } else {
+            op = 1;
+          }
+
+          const rawK = (p - b.start) / Math.max(0.001, ramp * 1.4);
+          k = Math.max(0, Math.min(1, rawK));
+        } else if (i === bands.length - 1 && p > b.end) {
+          op = 1;
+          k = 1;
+        }
+
+        if (b.isLoadBand) {
+          k = Math.max(k, loadK);
+        }
+
+        const roundedOp = Math.round(op * 1000) / 1000;
+        if (Math.abs(roundedOp - b.op) >= 0.005) {
+          b.op = roundedOp;
+          b.el.style.opacity = String(roundedOp);
+          b.el.classList.toggle('active', roundedOp > 0.45);
+        }
+        if (Math.abs(k - b.k) >= 0.008) {
+          b.k = k;
+          b.el.style.setProperty('--k', k.toFixed(3));
+        }
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(100, now - (lastTick || now));
+      lastTick = now;
+      const k = 0.17;
+      shown += (target - shown) * (1 - Math.pow(1 - k, dt / 16.667));
+      if (Math.abs(target - shown) < 0.0005) {
+        shown = target;
+        rafId = null;
+        lastTick = 0;
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+      requestSeek(shown * video.duration);
+      updateCaptions(shown);
+    }
+
+    function onScroll() {
+      if (reducedMql.matches) return;
+      target = heroProgress();
+      if (rafId === null && heroOnScreen) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function failVideo() {
+      ringArc.style.setProperty('--ld', '0');
+      stage.classList.add('video-failed');
+      cueText.textContent = 'Deslizá para ver la invitación';
+    }
+
+    async function loadHeroBlob() {
+      if (window.location.protocol === 'file:') {
+        failVideo();
+        return;
+      }
+      const ctrl = new AbortController();
+      let watchdog = setTimeout(() => ctrl.abort(), 20000);
+      const res = await fetch(BODA_CONFIG.videoUrl, { signal: ctrl.signal });
+      if (!res.ok || !res.body) throw new Error('No se pudo cargar el video');
+      const total = Number(res.headers.get('Content-Length')) || BODA_CONFIG.videoBytes;
+      const reader = res.body.getReader();
+      const chunks = [];
+      let got = 0;
+      let lastRing = 0;
+
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        clearTimeout(watchdog);
+        watchdog = setTimeout(() => ctrl.abort(), 20000);
+        chunks.push(value);
+        got += value.length;
+        const frac = Math.min(1, got / total);
+        const now = performance.now();
+        if (now - lastRing > 90 || frac === 1) {
+          lastRing = now;
+          ringArc.style.setProperty('--ld', String(Math.round(126 * (1 - frac))));
+        }
+      }
+      clearTimeout(watchdog);
+      ringArc.style.setProperty('--ld', '0');
+      const blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+      video.src = blobUrl;
+      video.load();
+      video.addEventListener('loadedmetadata', () => {
+        requestSeek(heroProgress() * video.duration);
+        stage.classList.add('video-ready');
+      }, { once: true });
+    }
+
+    function startHero() {
+      if (reducedMql.matches) return;
+
+      // One-time load ramp for Band 1 so opening words assemble cleanly at scroll 0
+      const startTs = performance.now();
+      function rampLoad(now) {
+        loadK = Math.min(1, (now - startTs) / 900);
+        updateCaptions(shown);
+        if (loadK < 1) requestAnimationFrame(rampLoad);
+      }
+      requestAnimationFrame(rampLoad);
+
+      target = heroProgress();
+      shown = target;
+      updateCaptions(shown);
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      if (!blobStarted) {
+        blobStarted = true;
+        const posterProbe = new Image();
+        const kick = () => loadHeroBlob().catch(failVideo);
+        posterProbe.onload = kick;
+        posterProbe.onerror = kick;
+        posterProbe.src = 'assets/hero-poster.jpg';
+        setTimeout(() => { if (!video.src) kick(); }, 3000);
+      }
+    }
+
+    const heroObserver = new IntersectionObserver((entries) => {
+      heroOnScreen = entries[0].isIntersecting;
+      if (!heroOnScreen && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        lastTick = 0;
+      } else if (heroOnScreen) {
+        onScroll();
+      }
+    }, { threshold: 0.01 });
+    heroObserver.observe(track);
+
+    startHero();
+
+    /* =====================================================================
+       3. SECTION REVEALS & OFF-SCREEN PAUSE
+       ===================================================================== */
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in', 'in-view');
+          setTimeout(() => entry.target.classList.add('done'), 1100);
+        } else {
+          entry.target.classList.remove('in-view');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal, .constellation-divider').forEach((el) => sectionObserver.observe(el));
+
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('paused', document.hidden);
+    });
+
+    /* =====================================================================
+       4. REAL-TIME COUNTDOWN & .ICS CALENDAR GENERATOR
+       ===================================================================== */
+    const weddingTime = new Date(BODA_CONFIG.fechaISO).getTime();
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMins = document.getElementById('cdMins');
+    const cdSecs = document.getElementById('cdSecs');
+
+    function updateCountdown() {
+      const diff = Math.max(0, weddingTime - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      cdDays.textContent = String(d).padStart(2, '0');
+      cdHours.textContent = String(h).padStart(2, '0');
+      cdMins.textContent = String(m).padStart(2, '0');
+      cdSecs.textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function toIcsUtc(isoStr) {
+      return new Date(isoStr).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    }
+
+    document.getElementById('icsBtn').addEventListener('click', () => {
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Boda Bajo la Luna//ES',
+        'BEGIN:VEVENT',
+        'UID:boda-' + Date.now() + '@invitacion',
+        'DTSTAMP:' + toIcsUtc(new Date().toISOString()),
+        'DTSTART:' + toIcsUtc(BODA_CONFIG.fechaISO),
+        'DTEND:' + toIcsUtc(BODA_CONFIG.fechaFinISO),
+        'SUMMARY:Boda de ' + BODA_CONFIG.novia + ' y ' + BODA_CONFIG.novio,
+        'LOCATION:' + BODA_CONFIG.salonNombre + ', ' + BODA_CONFIG.salonDireccion,
+        'DESCRIPTION:Celebramos nuestra boda bajo la luz de la luna.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'boda-' + BODA_CONFIG.novia.toLowerCase() + '-' + BODA_CONFIG.novio.toLowerCase() + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    /* =====================================================================
+       5. INTERACTIVE DRESS CODE SWATCHES & 1-TAP ALIAS COPY
+       ===================================================================== */
+    const swatchNote = document.getElementById('swatchNote');
+    document.querySelectorAll('.swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        swatchNote.textContent = btn.dataset.tip;
+      });
+    });
+
+    const toggleBankBtn = document.getElementById('toggleBankBtn');
+    const bankBox = document.getElementById('bankBox');
+    toggleBankBtn.addEventListener('click', () => {
+      const open = bankBox.hasAttribute('hidden');
+      if (open) {
+        bankBox.removeAttribute('hidden');
+        toggleBankBtn.textContent = 'Ocultar datos para regalo';
+        toggleBankBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        bankBox.setAttribute('hidden', '');
+        toggleBankBtn.textContent = 'Ver datos para regalo';
+        toggleBankBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const copyFeedback = document.getElementById('copyFeedback');
+    document.getElementById('copyAliasBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(BODA_CONFIG.aliasRegalo);
+        copyFeedback.textContent = 'Alias copiado al portapapeles.';
+      } catch (_) {
+        copyFeedback.textContent = 'Alias: ' + BODA_CONFIG.aliasRegalo;
+      }
+    });
+
+    /* =====================================================================
+       6. RSVP FORM DIRECT TO WHATSAPP
+       ===================================================================== */
+    let willAttend = 'si';
+    const attendBtns = document.querySelectorAll('[data-attend]');
+    const attendingFields = document.getElementById('attendingFields');
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const formError = document.getElementById('formError');
+
+    attendBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        willAttend = btn.dataset.attend;
+        attendBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        attendingFields.style.display = willAttend === 'si' ? 'block' : 'none';
+      });
+    });
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      if (!name) {
+        formError.classList.add('visible');
+        document.getElementById('guestName').focus();
+        return;
+      }
+      formError.classList.remove('visible');
+
+      let msg = '';
+      if (willAttend === 'si') {
+        const count = document.getElementById('guestCount').value;
+        const diet = document.getElementById('guestDiet').value;
+        const song = document.getElementById('guestSong').value.trim();
+        msg = 'Hola ' + BODA_CONFIG.novia + ' y ' + BODA_CONFIG.novio + '! Soy ' + name +
+              '. Confirmo mi asistencia a la boda (' + count + '). Alimentación: ' + diet + '.';
+        if (song) msg += ' Canción sugerida: ' + song + '.';
+      } else {
+        msg = 'Hola ' + BODA_CONFIG.novia + ' y ' + BODA_CONFIG.novio + '! Soy ' + name +
+              '. Les mando un abrazo enorme, lamentablemente no voy a poder asistir esa noche.';
+      }
+
+      const waUrl = 'https://wa.me/' + BODA_CONFIG.whatsappNovios + '?text=' + encodeURIComponent(msg);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      rsvpForm.style.display = 'none';
+      rsvpSuccess.classList.add('visible');
+    });
+
+    document.getElementById('resetRsvpBtn').addEventListener('click', () => {
+      rsvpSuccess.classList.remove('visible');
+      rsvpForm.style.display = 'block';
+    });
+
+    /* =====================================================================
+       7. GENTLE WEB AUDIO MOONLIGHT CELESTA (0 KB EXTERNAL AUDIO, OPT-IN)
+       ===================================================================== */
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    const audioBtn = document.getElementById('audioBtn');
+    const audioLabel = document.getElementById('audioLabel');
+    // Soft Clair de Lune inspired D-flat / F-minor pentatonic arpeggio frequencies
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+    let noteIdx = 0;
+
+    function playBellNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 2.5);
+    }
+
+    audioBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        audioBtn.classList.add('playing');
+        audioBtn.setAttribute('aria-pressed', 'true');
+        audioLabel.textContent = 'Pausar melodía';
+        playBellNote(notes[noteIdx % notes.length]);
+        noteIdx++;
+        musicTimer = setInterval(() => {
+          if (!document.hidden) {
+            playBellNote(notes[noteIdx % notes.length]);
+            noteIdx++;
+          }
+        }, 1150);
+      } else {
+        isPlaying = false;
+        clearInterval(musicTimer);
+        audioBtn.classList.remove('playing');
+        audioBtn.setAttribute('aria-pressed', 'false');
+        audioLabel.textContent = 'Escuchar melodía';
+      }
+    });
+  </script>
+</body>
+</html>
